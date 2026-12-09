@@ -175,8 +175,8 @@
         </div>
       </div>
 
-      <!-- Elemen Audio MP3 Lokal/GitHub (./lagu.mp3) & Fallback Pemutar YouTube -->
-      <audio id="bg-audio" src="./lagu.mp3" loop preload="auto"></audio>
+      <!-- Elemen Audio MP3 Lokal/GitHub (./musik.mp3) & Fallback Pemutar YouTube -->
+      <audio id="bg-audio" src="./musik.mp3" loop preload="auto"></audio>
       <div id="yt-player-wrapper" class="w-[1px] h-[1px] overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
         <div id="yt-hidden-player" class="w-[200px] h-[200px]"></div>
       </div>
@@ -271,7 +271,7 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
   </div>
 
   <script>
-    const STORAGE_KEY = "anniversary_story_state_v3";
+    const STORAGE_KEY = "anniversary_story_state_v5";
     const defaultState = {
       couple: "Mega Puji Indrawati",
       date: "2016-12-10",
@@ -286,24 +286,28 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
         {
           id: 1,
           url: "./pict1.JPG",
+          fallbacks: ["./pict1.jpg", "./pict1.jpeg", "./pict1.JPEG", "./pict1.png"],
           caption: "Awal Langkah Bersama — Hari di mana janji suci diucapkan",
           year: "Bab 1"
         },
         {
           id: 2,
           url: "./pict2.jpg",
+          fallbacks: ["./pict2.JPG", "./pict2.jpeg", "./pict2.JPEG", "./pict2.png"],
           caption: "Tumbuh dalam Kasih — Melewati suka dan duka berdua",
           year: "Bab 2"
         },
         {
           id: 3,
           url: "./pict3.jpg",
+          fallbacks: ["./pict3.JPG", "./pict3.jpeg", "./pict3.JPEG", "./pict3.png"],
           caption: "Sepuluh Musim Bersama — Saling menguatkan dalam doa",
           year: "Bab 3"
         },
         {
           id: 4,
           url: "./pic4.jpg",
+          fallbacks: ["./pic4.JPG", "./pict4.jpeg", "./pic4.JPEG", "./pic4.png", "./pict4.jpg", "./pict4.JPG"],
           caption: "10 Tahun Anugerah-Nya — Bersyukur untuk hari ini & selamanya",
           year: "Bab 4"
         }
@@ -383,12 +387,25 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
     function startMusic() {
       const audio = document.getElementById("bg-audio");
       if (audio) {
-        audio.play().then(() => {
-          updateMusicUI(true);
-        }).catch(() => {
-          // Jika file ./lagu.mp3 belum ada di repository GitHub, otomatis gunakan YouTube
-          playYoutubeFallback();
-        });
+        const audioCandidates = ["./musik.mp3", "./musik.MP3", "./Musik.mp3"];
+        let idx = 0;
+
+        const tryPlayAudio = () => {
+          audio.src = audioCandidates[idx];
+          audio.play().then(() => {
+            updateMusicUI(true);
+          }).catch(() => {
+            idx++;
+            if (idx < audioCandidates.length) {
+              tryPlayAudio();
+            } else {
+              // Jika file ./musik.mp3 belum terbaca, otomatis gunakan YouTube fallback
+              playYoutubeFallback();
+            }
+          });
+        };
+
+        tryPlayAudio();
       } else {
         playYoutubeFallback();
       }
@@ -456,18 +473,45 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
         const card = document.createElement("div");
         card.className = "group rounded-3xl bg-white border border-roseGold/20 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col";
 
-        card.innerHTML = `
-          <div class="relative aspect-[4/3] bg-blush overflow-hidden cursor-pointer" data-action="view" data-index="${idx}">
-            <img src="${photo.url}" alt="${photo.caption}" onerror="this.src='https://placehold.co/800x600/F7ECE6/3B2322?text=Kenangan+Indah'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-deepWine shadow-xs">
-              ${photo.year || `Momen #${idx + 1}`}
-            </span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-center">
-            <p class="font-serif text-base text-deepWine leading-snug">${escapeHtml(photo.caption)}</p>
-          </div>
-        `;
+        const wrapper = document.createElement("div");
+        wrapper.className = "relative aspect-[4/3] bg-blush overflow-hidden cursor-pointer";
+        wrapper.dataset.action = "view";
+        wrapper.dataset.index = idx;
 
+        const img = document.createElement("img");
+        img.alt = photo.caption;
+        img.className = "w-full h-full object-cover group-hover:scale-105 transition duration-500";
+
+        const candidates = [photo.url, ...(photo.fallbacks || [])];
+        let attempt = 0;
+        img.onerror = function () {
+          attempt++;
+          if (attempt < candidates.length) {
+            this.src = candidates[attempt];
+          } else {
+            this.onerror = null;
+            this.src = "https://placehold.co/800x600/F7ECE6/3B2322?text=Cek+Nama+File+Foto";
+          }
+        };
+        img.src = candidates[0];
+        photo._resolvedUrl = candidates[0];
+        img.onload = function () {
+          photo._resolvedUrl = this.src;
+        };
+
+        const badge = document.createElement("span");
+        badge.className = "absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-deepWine shadow-xs";
+        badge.textContent = photo.year || `Momen #${idx + 1}`;
+
+        wrapper.appendChild(img);
+        wrapper.appendChild(badge);
+
+        const captionBox = document.createElement("div");
+        captionBox.className = "p-4 flex-1 flex flex-col justify-center";
+        captionBox.innerHTML = `<p class="font-serif text-base text-deepWine leading-snug">${escapeHtml(photo.caption)}</p>`;
+
+        card.appendChild(wrapper);
+        card.appendChild(captionBox);
         gallery.appendChild(card);
       });
     }
@@ -588,7 +632,7 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
         const idx = Number(target.dataset.index);
         const photo = appState.photos[idx];
         if (!photo) return;
-        document.getElementById("lightbox-img").src = photo.url;
+        document.getElementById("lightbox-img").src = photo._resolvedUrl || photo.url;
         document.getElementById("lightbox-caption").textContent = photo.caption;
         const modal = document.getElementById("lightbox-modal");
         modal.classList.remove("hidden");
