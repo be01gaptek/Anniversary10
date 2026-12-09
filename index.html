@@ -6,8 +6,6 @@
   <title>Our Anniversary Story — Kartu & Album Kenangan</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tone.js untuk musik piano/harpa romantis bawaan (tanpa URL eksternal yang rawan rusak) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,15 +32,6 @@
   </script>
 
   <style>
-    /* Efek animasi kelopak bunga / cahaya lembut jatuh */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(3deg); }
-    }
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-
     @keyframes pulseRing {
       0% { transform: scale(0.95); opacity: 0.7; }
       70% { transform: scale(1.25); opacity: 0; }
@@ -57,7 +46,6 @@
       animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
     }
 
-    /* Custom scrollbar halus */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #FDFBF7; }
     ::-webkit-scrollbar-thumb { background: #DFC7BE; border-radius: 999px; }
@@ -65,10 +53,10 @@
 </head>
 <body class="bg-cream text-deepWine font-sans antialiased selection:bg-roseGold/20 selection:text-deepWine overflow-x-hidden">
 
-  <!-- Toast / Message Box Pengganti Alert -->
+  <!-- Toast / Message Box -->
   <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
 
-  <!-- Sampul Pembuka (Cover Overlay) agar pengguna bisa memicu audio & merasakan efek membuka kartu -->
+  <!-- Sampul Pembuka (Cover Overlay) -->
   <div id="cover-screen" class="fixed inset-0 z-40 bg-gradient-to-b from-[#2D1A19] via-[#3F2524] to-[#241413] text-cream flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
     <div class="max-w-md w-full rounded-3xl border border-goldAccent/30 bg-white/5 backdrop-blur-md p-8 sm:p-10 shadow-2xl relative overflow-hidden">
       <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-goldAccent/10 blur-2xl"></div>
@@ -78,7 +66,7 @@
       <div class="w-12 h-[1px] bg-goldAccent/50 mx-auto mb-5"></div>
 
       <h1 id="cover-couple" class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-2">
-        Suami &amp; Istri
+        Mega Puji Indrawati
       </h1>
       <p id="cover-years" class="font-serif italic text-xl sm:text-2xl text-blush/90 mb-6">
         10 Tahun dalam Kasih &amp; Anugerah-Nya
@@ -89,7 +77,6 @@
       </p>
 
       <button id="open-invitation-btn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-goldAccent to-roseGold text-white font-medium text-sm tracking-wide shadow-lg shadow-black/30 hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-2.5 mx-auto cursor-pointer">
-        <!-- Ikon Amplop / Hati SVG -->
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
@@ -98,7 +85,7 @@
     </div>
   </div>
 
-  <!-- Bilah Navigasi & Kontrol Atas -->
+  <!-- Bilah Navigasi Atas -->
   <header class="sticky top-0 z-30 bg-cream/85 backdrop-blur-md border-b border-roseGold/15">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -109,15 +96,6 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Tombol Edit / Kustomisasi -->
-        <button id="toggle-editor-btn" type="button" class="px-3.5 py-2 rounded-full bg-blush hover:bg-roseGold/15 text-deepWine text-xs sm:text-sm font-medium border border-roseGold/25 transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4 text-roseGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-          <span>Edit Isi</span>
-        </button>
-
-        <!-- Tombol Bagikan Online -->
         <button id="share-btn" type="button" class="px-3.5 py-2 rounded-full bg-deepWine hover:bg-deepWine/90 text-cream text-xs sm:text-sm font-medium shadow-sm transition flex items-center gap-1.5 cursor-pointer">
           <svg class="w-4 h-4 text-goldAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -145,7 +123,7 @@
       </h2>
 
       <p id="display-couple-names" class="font-serif italic text-xl sm:text-2xl text-roseGold mb-6">
-        Untuk Istriku Tercinta
+        Untuk Istriku Tercinta, Mega Puji Indrawati
       </p>
 
       <!-- Penghitung Waktu Otomatis dari Tanggal Pernikahan -->
@@ -190,78 +168,27 @@
               <span id="music-status-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-blush text-roseGold font-medium">Siap Diputar</span>
             </div>
             <h3 id="display-song-title" class="font-serif text-xl font-semibold text-deepWine truncate mt-0.5">
-              Melodi Kasih &amp; Syukur (Piano Lembut)
+              Lagu Spesial Anniversary Kita
             </h3>
-            <p class="text-xs text-deepWine/65 truncate">Pilih melodi bawaan, unggah file MP3 lokal, atau masukkan link lagu online</p>
+            <p class="text-xs text-deepWine/65 truncate">Alunan musik pengiring kenangan kita</p>
           </div>
-        </div>
-
-        <!-- Pilihan Melodi & Tombol Ganti Lagu -->
-        <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <select id="melody-selector" class="flex-1 sm:w-auto rounded-2xl border border-roseGold/25 bg-cream px-3.5 py-2.5 text-xs sm:text-sm font-medium text-deepWine focus:outline-none focus:ring-2 focus:ring-roseGold/40 cursor-pointer">
-            <option value="grace">♪ Melodi 1: Kasih &amp; Anugerah</option>
-            <option value="serenade">♪ Melodi 2: Serenade Malam</option>
-            <option value="promise">♪ Melodi 3: Janji Setia</option>
-            <option value="custom" hidden>♫ Lagu Pilihan Sendiri</option>
-          </select>
-
-          <button id="toggle-music-editor-btn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-blush hover:bg-roseGold/20 text-deepWine text-xs sm:text-sm font-medium border border-roseGold/25 transition cursor-pointer shrink-0">
-            Ganti Lagu
-          </button>
         </div>
       </div>
 
-      <!-- Panel Input Lagu Lokal / Link Online -->
-      <div id="music-custom-panel" class="hidden pt-4 border-t border-roseGold/15 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-cream/80 border border-roseGold/20 p-4 space-y-2.5">
-          <p class="text-xs font-semibold text-deepWine">1. Pilih File Lagu dari HP / Laptop</p>
-          <p class="text-[11px] text-deepWine/65">Mendukung format MP3, M4A, WAV, OGG dari penyimpanan perangkat Anda.</p>
-          <label class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-white hover:bg-blush text-deepWine text-xs font-medium border border-roseGold/30 cursor-pointer transition">
-            <span>Pilih File Audio Lokal</span>
-            <input id="audio-upload-input" type="file" accept="audio/*" class="hidden" />
-          </label>
-        </div>
-      <!-- Elemen Audio HTML5 & Pemutar YouTube -->
-      <audio id="custom-audio-player" loop preload="metadata" class="hidden"></audio>
-      <div id="yt-player-wrapper" class="hidden pt-3 border-t border-roseGold/15">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-cream/90 border border-roseGold/20 p-3">
-          <div class="w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-black shrink-0 shadow-xs">
-            <div id="yt-hidden-player" class="w-full h-full"></div>
-          </div>
-          <div class="flex-1 text-center sm:text-left space-y-1.5">
-            <p class="text-xs font-semibold text-deepWine">Pemutar YouTube Aktif</p>
-            <p id="yt-helper-text" class="text-[11px] text-deepWine/70 leading-relaxed">
-              Tekan tombol putar di kotak video jika suara belum muncul, atau buka langsung di YouTube apabila video dibatasi oleh pemiliknya.
-            </p>
-            <a id="yt-direct-link" href="https://youtu.be/FdxlfNp5hCk?si=4BmmYLqFih-mx0W8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-roseGold hover:underline">
-              <span>Buka Lagu di YouTube ↗</span>
-            </a>
-          </div>
-        </div>
+      <!-- Elemen Audio MP3 Lokal/GitHub (./lagu.mp3) & Fallback Pemutar YouTube -->
+      <audio id="bg-audio" src="./lagu.mp3" loop preload="auto"></audio>
+      <div id="yt-player-wrapper" class="w-[1px] h-[1px] overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
+        <div id="yt-hidden-player" class="w-[200px] h-[200px]"></div>
       </div>
     </section>
 
     <!-- 3. Galeri Foto Kenangan -->
     <section class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <p class="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Album Kenangan</p>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepWine mt-1">Potret Perjalanan Kita</h3>
-          <p class="text-xs text-deepWine/65 mt-1">Klik tombol <span class="font-semibold text-roseGold">Ganti Foto</span> pada Bab 1, Bab 2, Bab 3, atau tambahkan kartu foto baru.</p>
-        </div>
-        <label class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-blush hover:bg-roseGold/20 text-deepWine text-xs sm:text-sm font-medium border border-roseGold/25 cursor-pointer transition">
-          <svg class="w-4 h-4 text-roseGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>Tambah Kartu Foto Baru</span>
-          <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
-        </label>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Album Kenangan</p>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepWine mt-1">Potret Perjalanan Kita</h3>
       </div>
 
-      <!-- Input tersembunyi khusus untuk mengganti foto pada Bab tertentu -->
-      <input id="replace-photo-input" type="file" accept="image/*" class="hidden" />
-
-      <!-- Grid Foto -->
       <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Item foto dirender lewat JavaScript -->
       </div>
@@ -279,23 +206,13 @@
         </div>
 
         <article id="display-letter-body" class="font-serif text-lg sm:text-xl leading-relaxed text-deepWine/90 whitespace-pre-line space-y-4 text-center sm:text-left">
-Sepuluh tahun sudah kita melangkah,
-menyusuri hari yang tak selalu rata.
-Ada tawa yang menghangatkan rumah,
-ada juga lelah yang membasahi mata.
+Sepuluh Musim sudah kita melangkah, menyusuri hari yang tak selalu rata. Ada tawa yang menghangatkan rumah, ada juga lelah yang membasahi mata.
 
-Di setiap musim yang berganti rupa,
-kita belajar berpegang erat.
-Bukan karena langkah kita selalu sempurna,
-tapi karena kasih-Nya tak pernah surut menopang langkah yang berat.
+Di setiap musim yang berganti rupa, kita belajar berpegang erat. Bukan karena langkah kita selalu sempurna, tapi karena Pertolongan Tuhan tak pernah surut menopang langkah yang berat.
 
-Terima kasih telah menjadi rumah ternyaman,
-tempat hati ini pulang dengan tenang.
-Dalam doa dan sabar yang kau tanamkan,
-aku melihat terang kasih Tuhan yang benderang.
+Terima kasih telah menjadi Teman Hidup-ku, tempat hati ini pulang dengan tenang. Dalam doa dan sabar yang kau tanamkan, aku melihat ke-indahan kasih Tuhan yang benderang.
 
-Selamat sepuluh tahun pernikahan, istriku terkasih.
-Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
+Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
         </article>
 
         <!-- Kotak Ayat / Kutipan Doa -->
@@ -339,65 +256,6 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
     <p>Klik <span class="font-semibold text-roseGold">Bagikan Online</span> di pojok kanan atas untuk menyalin tautan kartu ini.</p>
   </footer>
 
-  <!-- Modal / Drawer Editor Kustomisasi -->
-  <div id="editor-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-cream border border-roseGold/25 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between border-b border-roseGold/15 pb-4">
-        <div>
-          <h3 class="font-serif text-2xl font-bold text-deepWine">Sesuaikan Kartu Anniversary</h3>
-          <p class="text-xs text-deepWine/65">Ubah nama, tanggal pernikahan, tulisan, dan ayat kutipan.</p>
-        </div>
-        <button id="close-editor-btn" type="button" class="w-9 h-9 rounded-full bg-blush hover:bg-roseGold/20 flex items-center justify-center text-deepWine cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <form id="editor-form" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-deepWine/80 mb-1">Nama Pasangan</label>
-            <input id="input-couple" type="text" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm" value="Suami & Istri" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-deepWine/80 mb-1">Tanggal Pernikahan</label>
-            <input id="input-date" type="date" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm" value="2016-12-09" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-deepWine/80 mb-1">Judul Utama</label>
-          <input id="input-headline" type="text" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm" value="Sepuluh Tahun di Bawah Kasih-Nya" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-deepWine/80 mb-1">Judul Surat / Puisi</label>
-          <input id="input-letter-title" type="text" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm" value="Terima Kasih Telah Menjadi Rumah" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-deepWine/80 mb-1">Isi Surat / Puisi</label>
-          <textarea id="input-letter-body" rows="6" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm leading-relaxed"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-deepWine/80 mb-1">Kutipan Ayat / Doa</label>
-            <input id="input-verse-text" type="text" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-deepWine/80 mb-1">Sumber / Referensi</label>
-            <input id="input-verse-ref" type="text" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm" />
-          </div>
-        </div>
-
-        <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-roseGold/15">
-          <button id="cancel-editor-btn" type="button" class="px-4 py-2.5 rounded-full bg-blush text-deepWine text-sm font-medium cursor-pointer">Batal</button>
-          <button type="submit" class="px-6 py-2.5 rounded-full bg-deepWine text-cream text-sm font-medium shadow-sm cursor-pointer">Simpan Perubahan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Modal Lightbox untuk Melihat Foto Lebih Besar -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="max-w-2xl w-full bg-cream rounded-3xl overflow-hidden shadow-2xl">
@@ -412,420 +270,184 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
     </div>
   </div>
 
-  <!-- Modal Ganti Foto Bab (Lokal atau Link Online) -->
-  <div id="photo-replace-modal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-cream border border-roseGold/25 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-roseGold/15 pb-3">
-        <div>
-          <h3 id="replace-modal-title" class="font-serif text-xl font-bold text-deepWine">Ganti Foto Kenangan</h3>
-          <p class="text-xs text-deepWine/65">Pilih foto dari perangkat atau masukkan link gambar online.</p>
-        </div>
-        <button id="close-replace-modal-btn" type="button" class="w-8 h-8 rounded-full bg-blush hover:bg-roseGold/20 flex items-center justify-center text-deepWine cursor-pointer">✕</button>
-      </div>
-
-      <div class="space-y-3">
-        <button id="trigger-local-replace-btn" type="button" class="w-full py-3 px-4 rounded-2xl bg-deepWine text-cream text-sm font-medium hover:bg-deepWine/90 transition cursor-pointer flex items-center justify-center gap-2">
-          <span>Pilih Foto dari Galeri HP / Laptop</span>
-        </button>
-
-        <div class="relative flex py-1 items-center">
-          <div class="flex-grow border-t border-roseGold/20"></div>
-          <span class="shrink mx-3 text-[11px] text-deepWine/50 uppercase tracking-wider">atau link gambar</span>
-          <div class="flex-grow border-t border-roseGold/20"></div>
-        </div>
-
-        <div class="space-y-2">
-          <input id="replace-photo-url-input" type="url" placeholder="https://contoh.com/foto-kita.jpg" class="w-full rounded-xl border border-roseGold/25 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold/40" />
-          <button id="apply-replace-url-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-blush hover:bg-roseGold/20 text-deepWine text-xs font-semibold border border-roseGold/25 transition cursor-pointer">
-            Gunakan Link Foto Online
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    /**
-     * State Utama Aplikasi (In-Memory + Sinkronisasi Parameter URL untuk Berbagi Online)
-     */
+    const STORAGE_KEY = "anniversary_story_state_v3";
     const defaultState = {
-      couple: "Suami & Istri",
-      date: "2016-12-09",
+      couple: "Mega Puji Indrawati",
+      date: "2016-12-10",
       headline: "Sepuluh Tahun di Bawah Kasih-Nya",
       letterTitle: "Terima Kasih Telah Menjadi Rumah",
-      letterBody: `Sepuluh tahun sudah kita melangkah,\nmenyusuri hari yang tak selalu rata.\nAda tawa yang menghangatkan rumah,\nada juga lelah yang membasahi mata.\n\nDi setiap musim yang berganti rupa,\nkita belajar berpegang erat.\nBukan karena langkah kita selalu sempurna,\ntapi karena kasih-Nya tak pernah surut menopang langkah yang berat.\n\nTerima kasih telah menjadi rumah ternyaman,\ntempat hati ini pulang dengan tenang.\nDalam doa dan sabar yang kau tanamkan,\naku melihat terang kasih Tuhan yang benderang.\n\nSelamat sepuluh tahun pernikahan, istriku terkasih.\nSemoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.`,
+      letterBody: `Sepuluh Musim sudah kita melangkah, menyusuri hari yang tak selalu rata. Ada tawa yang menghangatkan rumah, ada juga lelah yang membasahi mata.\n\nDi setiap musim yang berganti rupa, kita belajar berpegang erat. Bukan karena langkah kita selalu sempurna, tapi karena Pertolongan Tuhan tak pernah surut menopang langkah yang berat.\n\nTerima kasih telah menjadi Teman Hidup-ku, tempat hati ini pulang dengan tenang. Dalam doa dan sabar yang kau tanamkan, aku melihat ke-indahan kasih Tuhan yang benderang.\n\nSelamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.`,
       verseText: "“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”",
       verseRef: "— Matius 19:6",
-      melody: "custom",
-      customAudioUrl: "https://youtu.be/FdxlfNp5hCk?si=4BmmYLqFih-mx0W8",
-      customAudioTitle: "Lagu Spesial Anniversary Kita (YouTube)",
+      youtubeUrl: "https://youtu.be/FdxlfNp5hCk?si=4BmmYLqFih-mx0W8",
+      youtubeTitle: "Lagu Spesial Anniversary Kita",
       photos: [
         {
           id: 1,
-          url: "https://placehold.co/800x600/F7ECE6/3B2322?text=Bab+1%3A+Klik+Ganti+Foto",
+          url: "./pict1.JPG",
           caption: "Awal Langkah Bersama — Hari di mana janji suci diucapkan",
           year: "Bab 1"
         },
         {
           id: 2,
-          url: "https://placehold.co/800x600/EFE0D8/3B2322?text=Bab+2%3A+Klik+Ganti+Foto",
+          url: "./pict2.jpg",
           caption: "Tumbuh dalam Kasih — Melewati suka dan duka berdua",
           year: "Bab 2"
         },
         {
           id: 3,
-          url: "https://placehold.co/800x600/E6D2C7/3B2322?text=Bab+3%3A+Klik+Ganti+Foto",
-          caption: "10 Tahun Anugerah-Nya — Bersyukur untuk hari ini & selamanya",
+          url: "./pict3.jpg",
+          caption: "Sepuluh Musim Bersama — Saling menguatkan dalam doa",
           year: "Bab 3"
+        },
+        {
+          id: 4,
+          url: "./pic4.jpg",
+          caption: "10 Tahun Anugerah-Nya — Bersyukur untuk hari ini & selamanya",
+          year: "Bab 4"
         }
       ],
       wishes: [
         {
           sender: "Suamimu",
-          message: "Terima kasih sudah sabar dan setia menemani 10 tahun ini. Tuhan berkati rumah tangga kita selalu."
+          message: "Terima kasih sudah sabar dan setia menemani 10 tahun ini, Mega Puji Indrawati. Tuhan berkati rumah tangga kita selalu."
         }
       ]
     };
 
-    let appState = structuredClone(defaultState);
-    let replacingPhotoIndex = null;
+    let appState = JSON.parse(JSON.stringify(defaultState));
 
-    /**
-     * Sistem Notifikasi Toast Halus (Pengganti alert)
-     */
     function showToast(message) {
       const container = document.getElementById("toast-container");
+      if (!container) return;
       const toast = document.createElement("div");
-      toast.className = "bg-deepWine text-cream text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg border border-goldAccent/30 transition-all duration-300 opacity-0 translate-y-2 text-center";
+      toast.className = "rounded-full bg-deepWine text-cream px-4 py-2.5 text-xs sm:text-sm font-medium shadow-lg border border-goldAccent/30 text-center transition-all duration-300";
       toast.textContent = message;
       container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove("opacity-0", "translate-y-2");
-      });
-
       setTimeout(() => {
         toast.classList.add("opacity-0", "-translate-y-2");
         setTimeout(() => toast.remove(), 300);
       }, 3200);
     }
 
+    function saveStateLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Penyimpanan lokal tidak tersedia:", e);
+      }
+    }
+
     /**
-     * Mesin Musik Latar (Mendukung Link YouTube, File Audio Lokal / MP3 Online, serta Melodi Tone.js)
+     * Pemutar Lagu: Utamakan file MP3 GitHub (./lagu.mp3), lalu fallback ke YouTube Embed
      */
     let isPlaying = false;
-    let synth = null;
-    let loopEvent = null;
-    let ytPlayer = null;
-    let ytApiReady = false;
-    let pendingYtVideoId = null;
 
-    function extractYouTubeId(url) {
+    function extractYoutubeId(url) {
       if (!url) return null;
-      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
       const match = url.match(regExp);
       return match ? match[1] : null;
     }
 
-    // Muat YouTube IFrame API
-    (function loadYouTubeIframeAPI() {
-      if (window.YT && window.YT.Player) {
-        ytApiReady = true;
-        return;
-      }
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      const firstScriptTag = document.getElementsByTagName("script")[0];
-      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-    })();
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      const playIcon = document.getElementById("icon-play");
+      const pauseIcon = document.getElementById("icon-pause");
+      const statusBadge = document.getElementById("music-status-badge");
+      const toggleBtn = document.getElementById("music-toggle-btn");
 
-    window.onYouTubeIframeAPIReady = function () {
-      ytApiReady = true;
-      if (pendingYtVideoId) {
-        playYouTubeVideo(pendingYtVideoId);
-      }
-    };
-
-    function playYouTubeVideo(videoId) {
-      const ytWrapper = document.getElementById("yt-player-wrapper");
-      const ytDirectLink = document.getElementById("yt-direct-link");
-      if (ytWrapper) ytWrapper.classList.remove("hidden");
-      if (ytDirectLink) ytDirectLink.href = `https://youtu.be/${videoId}`;
-
-      if (!ytApiReady || !window.YT || !window.YT.Player) {
-        pendingYtVideoId = videoId;
-        isPlaying = true;
-        updateMusicUI();
-        return;
-      }
-
-      pendingYtVideoId = null;
-
-      if (!ytPlayer) {
-        ytPlayer = new YT.Player("yt-hidden-player", {
-          height: "100%",
-          width: "100%",
-          videoId: videoId,
-          playerVars: {
-            autoplay: 1,
-            loop: 1,
-            playlist: videoId,
-            controls: 1,
-            playsinline: 1,
-            rel: 0
-          },
-          events: {
-            onReady: (event) => {
-              event.target.unMute();
-              event.target.setVolume(100);
-              event.target.playVideo();
-              isPlaying = true;
-              updateMusicUI();
-            },
-            onStateChange: (event) => {
-              if (event.data === YT.PlayerState.PLAYING) {
-                isPlaying = true;
-                updateMusicUI();
-              } else if (event.data === YT.PlayerState.PAUSED) {
-                isPlaying = false;
-                updateMusicUI();
-              }
-            },
-            onError: () => {
-              isPlaying = false;
-              updateMusicUI();
-              const helperText = document.getElementById("yt-helper-text");
-              if (helperText) {
-                helperText.textContent = "Video ini membatasi pemutaran di aplikasi luar. Silakan klik 'Buka Lagu di YouTube' atau pilih melodi/file MP3 lokal.";
-              }
-              showToast("Video YouTube dibatasi embed oleh pemiliknya. Gunakan tombol 'Buka Lagu di YouTube' atau ganti lagu.");
-            }
-          }
-        });
+      if (playing) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+        statusBadge.textContent = "Sedang Diputar";
+        toggleBtn.classList.add("music-pulse");
       } else {
-        const currentData = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
-        if (!currentData || currentData.video_id !== videoId) {
-          ytPlayer.loadVideoById({ videoId: videoId });
-        } else {
-          ytPlayer.unMute();
-          ytPlayer.setVolume(100);
-          ytPlayer.playVideo();
-        }
-        isPlaying = true;
-        updateMusicUI();
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+        statusBadge.textContent = "Dijeda";
+        toggleBtn.classList.remove("music-pulse");
       }
     }
 
-    const melodies = {
-      grace: {
-        title: "Melodi Kasih & Anugerah (Piano Lembut)",
-        tempo: 72,
-        notes: [
-          ["C4", "E4", "G4"], "B4", "C5", "G4",
-          ["A3", "C4", "E4"], "G4", "A4", "E4",
-          ["F3", "A3", "C4"], "E4", "F4", "C4",
-          ["G3", "B3", "D4"], "D4", "B3", "G3"
-        ]
-      },
-      serenade: {
-        title: "Serenade Malam Penuh Syukur",
-        tempo: 68,
-        notes: [
-          ["D4", "F#4", "A4"], "A4", "B4", "F#4",
-          ["B3", "D4", "F#4"], "F#4", "G4", "D4",
-          ["G3", "B3", "D4"], "D4", "E4", "B3",
-          ["A3", "C#4", "E4"], "E4", "C#4", "A3"
-        ]
-      },
-      promise: {
-        title: "Janji Setia Selamanya",
-        tempo: 76,
-        notes: [
-          ["F4", "A4", "C5"], "C5", "D5", "A4",
-          ["C4", "E4", "G4"], "G4", "A4", "E4",
-          ["D4", "F4", "A4"], "A4", "Bb4", "F4",
-          ["C4", "E4", "G4"], "G4", "E4", "C4"
-        ]
+    function playYoutubeFallback() {
+      const videoId = extractYoutubeId(appState.youtubeUrl || defaultState.youtubeUrl);
+      const container = document.getElementById("yt-hidden-player");
+      if (videoId && container) {
+        container.innerHTML = `<iframe id="yt-iframe" class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&enablejsapi=1&playsinline=1" title="Lagu Anniversary" frameborder="0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+        updateMusicUI(true);
       }
-    };
+    }
 
-    async function startMusic() {
-      const audioPlayer = document.getElementById("custom-audio-player");
-
-      // Jika menggunakan lagu dari YouTube, file lokal, atau link audio online
-      if (appState.melody === "custom" && appState.customAudioUrl) {
-        Tone.Transport.pause();
-        const ytId = extractYouTubeId(appState.customAudioUrl);
-
-        if (ytId) {
-          audioPlayer.pause();
-          document.getElementById("display-song-title").textContent = appState.customAudioTitle || "Lagu Spesial Anniversary Kita";
-          playYouTubeVideo(ytId);
-          return;
-        }
-
-        if (ytPlayer && ytPlayer.pauseVideo) {
-          ytPlayer.pauseVideo();
-        }
-        const ytWrapper = document.getElementById("yt-player-wrapper");
-        if (ytWrapper) ytWrapper.classList.add("hidden");
-
-        try {
-          if (audioPlayer.src !== appState.customAudioUrl) {
-            audioPlayer.src = appState.customAudioUrl;
-          }
-          await audioPlayer.play();
-          isPlaying = true;
-          document.getElementById("display-song-title").textContent = appState.customAudioTitle || "Lagu Pilihan Kita";
-          updateMusicUI();
-        } catch (err) {
-          console.error("Gagal memutar audio kustom:", err);
-          showToast("Pastikan link audio valid atau tekan tombol Putar.");
-        }
-        return;
-      }
-
-      // Jika menggunakan melodi piano bawaan Tone.js
-      if (ytPlayer && ytPlayer.pauseVideo) {
-        ytPlayer.pauseVideo();
-      }
-      const ytWrapper = document.getElementById("yt-player-wrapper");
-      if (ytWrapper) ytWrapper.classList.add("hidden");
-      audioPlayer.pause();
-      try {
-        await Tone.start();
-        if (!synth) {
-          const reverb = new Tone.Reverb({ decay: 4, wet: 0.45 }).toDestination();
-          synth = new Tone.PolySynth(Tone.Synth, {
-            oscillator: { type: "triangle" },
-            envelope: { attack: 0.12, decay: 0.6, sustain: 0.4, release: 1.8 },
-            volume: -10
-          }).connect(reverb);
-        }
-
-        if (loopEvent) {
-          loopEvent.dispose();
-        }
-
-        const selected = melodies[appState.melody] || melodies.grace;
-        Tone.Transport.bpm.value = selected.tempo;
-        document.getElementById("display-song-title").textContent = selected.title;
-
-        let step = 0;
-        loopEvent = new Tone.Loop((time) => {
-          const note = selected.notes[step % selected.notes.length];
-          synth.triggerAttackRelease(note, "2n", time);
-          step++;
-        }, "4n").start(0);
-
-        Tone.Transport.start();
-        isPlaying = true;
-        updateMusicUI();
-      } catch (err) {
-        console.error("Audio gagal dimulai:", err);
-        showToast("Sentuh tombol Putar Lagu untuk mengaktifkan audio.");
+    function startMusic() {
+      const audio = document.getElementById("bg-audio");
+      if (audio) {
+        audio.play().then(() => {
+          updateMusicUI(true);
+        }).catch(() => {
+          // Jika file ./lagu.mp3 belum ada di repository GitHub, otomatis gunakan YouTube
+          playYoutubeFallback();
+        });
+      } else {
+        playYoutubeFallback();
       }
     }
 
     function stopMusic() {
-      Tone.Transport.pause();
-      const audioPlayer = document.getElementById("custom-audio-player");
-      audioPlayer.pause();
-      if (ytPlayer && ytPlayer.pauseVideo) {
-        ytPlayer.pauseVideo();
+      const audio = document.getElementById("bg-audio");
+      if (audio) {
+        audio.pause();
       }
-      isPlaying = false;
-      updateMusicUI();
-    }
-
-    function updateMusicUI() {
-      const btn = document.getElementById("music-toggle-btn");
-      const iconPlay = document.getElementById("icon-play");
-      const iconPause = document.getElementById("icon-pause");
-      const badge = document.getElementById("music-status-badge");
-
-      if (isPlaying) {
-        btn.classList.add("music-pulse");
-        iconPlay.classList.add("hidden");
-        iconPause.classList.remove("hidden");
-        badge.textContent = "Sedang Diputar ♪";
-        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-goldAccent/20 text-deepWine font-semibold";
-      } else {
-        btn.classList.remove("music-pulse");
-        iconPlay.classList.remove("hidden");
-        iconPause.classList.add("hidden");
-        badge.textContent = "Dijeda";
-        badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-blush text-roseGold font-medium";
+      const container = document.getElementById("yt-hidden-player");
+      if (container) {
+        container.innerHTML = "";
       }
+      updateMusicUI(false);
     }
 
     /**
-     * Hitung Durasi Pernikahan Otomatis
+     * Hitung Durasi Kebersamaan dari Tanggal Pernikahan
      */
-    function calculateAnniversaryStats(dateString) {
-      const start = new Date(dateString);
+    function updateDurationCounter() {
+      const start = new Date(appState.date + "T00:00:00");
       const now = new Date();
-      if (isNaN(start.getTime())) return { years: 10, months: 120, days: 3652 };
+      if (isNaN(start.getTime())) return;
 
       const diffMs = Math.max(0, now - start);
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const years = Math.max(1, Math.floor(days / 365.25));
-      const months = Math.max(1, Math.floor(days / 30.4375));
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const years = Math.floor(totalDays / 365.25);
+      const totalMonths = Math.floor(totalDays / 30.4375);
 
-      return {
-        years,
-        months: months.toLocaleString("id-ID"),
-        days: days.toLocaleString("id-ID")
-      };
-    }
+      document.getElementById("count-years").textContent = years.toLocaleString("id-ID");
+      document.getElementById("count-months").textContent = totalMonths.toLocaleString("id-ID");
+      document.getElementById("count-days").textContent = totalDays.toLocaleString("id-ID");
 
-    /**
-     * Render Seluruh Konten UI dari appState
-     */
-    function renderApp() {
-      const stats = calculateAnniversaryStats(appState.date);
-
-      document.getElementById("cover-couple").textContent = appState.couple;
-      document.getElementById("cover-years").textContent = `${stats.years} Tahun dalam Kasih & Anugerah-Nya`;
-      document.getElementById("nav-title").textContent = `${stats.years}th Anniversary`;
-
-      const formattedDate = new Date(appState.date).toLocaleDateString("id-ID", {
+      const formattedDate = start.toLocaleDateString("id-ID", {
         day: "numeric",
         month: "long",
         year: "numeric"
       });
-      document.getElementById("display-date-badge").textContent = `Sejak ${formattedDate}`;
+      document.getElementById("display-date-badge").textContent = `Menikah Sejak ${formattedDate}`;
+      document.getElementById("cover-years").textContent = `${years} Tahun dalam Kasih & Anugerah-Nya`;
+      document.getElementById("nav-title").textContent = `${years}th Anniversary`;
+    }
+
+    function renderApp() {
+      document.getElementById("cover-couple").textContent = appState.couple;
       document.getElementById("display-headline").textContent = appState.headline;
-      document.getElementById("display-couple-names").textContent = appState.couple;
-
-      document.getElementById("count-years").textContent = stats.years;
-      document.getElementById("count-months").textContent = stats.months;
-      document.getElementById("count-days").textContent = stats.days;
-
+      document.getElementById("display-couple-names").textContent = `Untuk Istriku Tercinta, ${appState.couple}`;
       document.getElementById("display-letter-title").textContent = appState.letterTitle;
       document.getElementById("display-letter-body").textContent = appState.letterBody;
       document.getElementById("display-verse-text").textContent = appState.verseText;
       document.getElementById("display-verse-ref").textContent = appState.verseRef;
+      document.getElementById("display-song-title").textContent = appState.youtubeTitle || defaultState.youtubeTitle;
 
-      const selector = document.getElementById("melody-selector");
-      const customOpt = selector.querySelector('option[value="custom"]');
-      if (appState.melody === "custom" && appState.customAudioUrl) {
-        customOpt.hidden = false;
-        customOpt.textContent = `♫ ${appState.customAudioTitle || "Lagu Pilihan Kita"}`;
-        selector.value = "custom";
-        document.getElementById("display-song-title").textContent = appState.customAudioTitle || "Lagu Pilihan Kita";
-      } else {
-        selector.value = appState.melody || "grace";
-        document.getElementById("display-song-title").textContent = (melodies[selector.value] || melodies.grace).title;
-      }
-
+      updateDurationCounter();
       renderGallery();
       renderWishes();
     }
 
-    /**
-     * Render Galeri Foto dengan Tombol Ganti Foto pada Setiap Bab, Edit Caption & Hapus
-     */
     function renderGallery() {
       const gallery = document.getElementById("photo-gallery");
       gallery.innerHTML = "";
@@ -840,24 +462,9 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-deepWine shadow-xs">
               ${photo.year || `Momen #${idx + 1}`}
             </span>
-
-            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-              <button type="button" data-action="replace" data-index="${idx}" class="px-3 py-1.5 rounded-full bg-deepWine/90 hover:bg-deepWine text-cream text-[11px] font-medium shadow-md flex items-center gap-1.5 cursor-pointer transition">
-                <svg class="w-3.5 h-3.5 text-goldAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>Ganti Foto</span>
-              </button>
-
-              <button type="button" data-action="delete" data-index="${idx}" title="Hapus kartu" class="w-7 h-7 rounded-full bg-black/55 hover:bg-red-600 text-white text-xs flex items-center justify-center transition cursor-pointer">
-                ✕
-              </button>
-            </div>
           </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-            <input type="text" value="${photo.caption.replace(/"/g, '&quot;')}" data-index="${idx}" class="caption-input w-full font-serif text-base text-deepWine bg-transparent border-b border-transparent focus:border-roseGold/40 focus:outline-none py-0.5" placeholder="Tulis keterangan foto..." />
-            <span class="text-[11px] text-deepWine/45">Klik "Ganti Foto" untuk isi foto • Klik teks untuk ubah</span>
+          <div class="p-4 flex-1 flex flex-col justify-center">
+            <p class="font-serif text-base text-deepWine leading-snug">${escapeHtml(photo.caption)}</p>
           </div>
         `;
 
@@ -865,9 +472,6 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
       });
     }
 
-    /**
-     * Render Daftar Doa & Harapan
-     */
     function renderWishes() {
       const list = document.getElementById("wishes-list");
       list.innerHTML = "";
@@ -892,10 +496,7 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
       return div.innerHTML;
     }
 
-    /**
-     * Enkode & Dekode Teks ke URL Hash agar Bisa Dibagikan Online
-     */
-    function loadFromUrlHash() {
+    function loadInitialState() {
       try {
         if (window.location.hash && window.location.hash.startsWith("#card=")) {
           const encoded = window.location.hash.slice(6);
@@ -905,16 +506,22 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
             ...appState,
             ...parsed
           };
+          return;
+        }
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = {
+            ...appState,
+            ...JSON.parse(saved)
+          };
         }
       } catch (e) {
-        console.warn("Gagal membaca data tautan:", e);
+        console.warn("Gagal membaca data tersimpan:", e);
       }
     }
 
     function generateShareableUrl() {
-      // Hanya sertakan data teks & link online (URL web) agar tautan tetap ringkas
       const webPhotos = appState.photos.filter(p => !p.url.startsWith("data:"));
-      const isOnlineAudio = appState.melody === "custom" && appState.customAudioUrl && !appState.customAudioUrl.startsWith("blob:");
 
       const payload = {
         couple: appState.couple,
@@ -924,9 +531,8 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
         letterBody: appState.letterBody,
         verseText: appState.verseText,
         verseRef: appState.verseRef,
-        melody: isOnlineAudio ? "custom" : (appState.melody === "custom" ? "grace" : appState.melody),
-        customAudioUrl: isOnlineAudio ? appState.customAudioUrl : "",
-        customAudioTitle: isOnlineAudio ? appState.customAudioTitle : "",
+        youtubeUrl: appState.youtubeUrl || defaultState.youtubeUrl,
+        youtubeTitle: appState.youtubeTitle || defaultState.youtubeTitle,
         photos: webPhotos.length ? webPhotos : defaultState.photos,
         wishes: appState.wishes
       };
@@ -934,38 +540,6 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
       const baseUrl = window.location.href.split("#")[0];
       return `${baseUrl}#card=${encoded}`;
-    }
-
-    /**
-     * Helper Kompresi Gambar Lokal ke Data URL
-     */
-    function processImageFile(file, callback) {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxDim = 900;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function copyTextFallback(text) {
@@ -984,11 +558,8 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
       document.body.removeChild(textarea);
     }
 
-    /**
-     * Event Listeners
-     */
     document.addEventListener("DOMContentLoaded", () => {
-      loadFromUrlHash();
+      loadInitialState();
       renderApp();
 
       // Buka Sampul & Mulai Lagu
@@ -1008,220 +579,26 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
         }
       });
 
-      // Ganti Melodi
-      document.getElementById("melody-selector").addEventListener("change", (e) => {
-        appState.melody = e.target.value;
-        if (appState.melody === "custom") {
-          document.getElementById("display-song-title").textContent = appState.customAudioTitle || "Lagu Pilihan Kita";
-        } else {
-          document.getElementById("display-song-title").textContent = melodies[appState.melody].title;
-        }
-        if (isPlaying) {
-          startMusic();
-        }
-      });
-
-      // Buka/Tutup Panel Ganti Lagu (Lokal / Link Online)
-      document.getElementById("toggle-music-editor-btn").addEventListener("click", () => {
-        const panel = document.getElementById("music-custom-panel");
-        panel.classList.toggle("hidden");
-      });
-
-      // Upload File Audio Lokal (MP3/M4A/WAV)
-      document.getElementById("audio-upload-input").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-
-        const objectUrl = URL.createObjectURL(file);
-        const cleanName = file.name.replace(/\.[^/.]+$/, "");
-        appState.customAudioUrl = objectUrl;
-        appState.customAudioTitle = cleanName || "Lagu Lokal Pilihan";
-        appState.melody = "custom";
-
-        const selector = document.getElementById("melody-selector");
-        const customOpt = selector.querySelector('option[value="custom"]');
-        customOpt.hidden = false;
-        customOpt.textContent = `♫ ${appState.customAudioTitle}`;
-        selector.value = "custom";
-
-        document.getElementById("music-custom-panel").classList.add("hidden");
-        startMusic();
-        showToast(`Memutar lagu lokal: ${appState.customAudioTitle}`);
-        e.target.value = "";
-      });
-      // Terapkan Link Lagu Online (YouTube atau .mp3)
-      document.getElementById("apply-audio-url-btn").addEventListener("click", () => {
-        const urlInput = document.getElementById("custom-audio-url").value.trim();
-        const titleInput = document.getElementById("custom-audio-title").value.trim();
-
-        if (!urlInput) {
-          showToast("Masukkan tautan/link lagu YouTube atau MP3 terlebih dahulu.");
-          return;
-        }
-
-        const isYt = Boolean(extractYouTubeId(urlInput));
-        appState.customAudioUrl = urlInput;
-        appState.customAudioTitle = titleInput || (isYt ? "Lagu Pilihan Kita (YouTube)" : "Lagu Pernikahan Kita");
-        appState.melody = "custom";
-
-        const selector = document.getElementById("melody-selector");
-        const customOpt = selector.querySelector('option[value="custom"]');
-        customOpt.hidden = false;
-        customOpt.textContent = `♫ ${appState.customAudioTitle}`;
-        selector.value = "custom";
-
-        document.getElementById("music-custom-panel").classList.add("hidden");
-        startMusic();
-        showToast("Lagu pilihan berhasil dipasang!");
-      });
-
-      // Upload Kartu Foto Baru
-      document.getElementById("photo-upload-input").addEventListener("change", (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-
-        files.forEach((file) => {
-          processImageFile(file, (dataUrl) => {
-            appState.photos.push({
-              id: Date.now() + Math.random(),
-              url: dataUrl,
-              caption: file.name.replace(/\.[^/.]+$/, "") || "Momen Spesial Kita",
-              year: `Bab ${appState.photos.length + 1}`
-            });
-            renderGallery();
-            showToast("Kartu foto baru berhasil ditambahkan!");
-          });
-        });
-        e.target.value = "";
-      });
-
-      // Modal & Input Pengganti Foto untuk Bab 1, Bab 2, Bab 3, dst.
-      const replaceModal = document.getElementById("photo-replace-modal");
-      const replaceFileInput = document.getElementById("replace-photo-input");
-
-      const closeReplaceModal = () => {
-        replaceModal.classList.add("hidden");
-        replaceModal.classList.remove("flex");
-      };
-
-      document.getElementById("close-replace-modal-btn").addEventListener("click", closeReplaceModal);
-
-      document.getElementById("trigger-local-replace-btn").addEventListener("click", () => {
-        replaceFileInput.click();
-      });
-
-      replaceFileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || replacingPhotoIndex === null) return;
-
-        processImageFile(file, (dataUrl) => {
-          if (appState.photos[replacingPhotoIndex]) {
-            appState.photos[replacingPhotoIndex].url = dataUrl;
-            renderGallery();
-            showToast(`Foto ${appState.photos[replacingPhotoIndex].year || "kenangan"} berhasil diganti!`);
-          }
-          closeReplaceModal();
-        });
-        e.target.value = "";
-      });
-
-      document.getElementById("apply-replace-url-btn").addEventListener("click", () => {
-        const url = document.getElementById("replace-photo-url-input").value.trim();
-        if (!url || replacingPhotoIndex === null) {
-          showToast("Masukkan link gambar yang valid terlebih dahulu.");
-          return;
-        }
-        if (appState.photos[replacingPhotoIndex]) {
-          appState.photos[replacingPhotoIndex].url = url;
-          renderGallery();
-          showToast(`Foto ${appState.photos[replacingPhotoIndex].year || "kenangan"} diperbarui dari link!`);
-        }
-        document.getElementById("replace-photo-url-input").value = "";
-        closeReplaceModal();
-      });
-
-      // Interaksi Galeri (Perbesar, Ganti Foto Bab, Hapus, Edit Caption)
+      // Interaksi Galeri (Perbesar Foto ke Lightbox)
       const gallery = document.getElementById("photo-gallery");
       gallery.addEventListener("click", (e) => {
-        const target = e.target.closest("[data-action]");
+        const target = e.target.closest("[data-action='view']");
         if (!target) return;
 
         const idx = Number(target.dataset.index);
-        const action = target.dataset.action;
-
-        if (action === "replace") {
-          e.stopPropagation();
-          replacingPhotoIndex = idx;
-          const label = appState.photos[idx]?.year || `Foto #${idx + 1}`;
-          document.getElementById("replace-modal-title").textContent = `Ganti Foto (${label})`;
-          replaceModal.classList.remove("hidden");
-          replaceModal.classList.add("flex");
-        } else if (action === "delete") {
-          e.stopPropagation();
-          appState.photos.splice(idx, 1);
-          renderGallery();
-          showToast("Kartu foto dihapus dari album.");
-        } else if (action === "view") {
-          const photo = appState.photos[idx];
-          if (!photo) return;
-          document.getElementById("lightbox-img").src = photo.url;
-          document.getElementById("lightbox-caption").textContent = photo.caption;
-          const modal = document.getElementById("lightbox-modal");
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        }
-      });
-
-      gallery.addEventListener("input", (e) => {
-        if (e.target.classList.contains("caption-input")) {
-          const idx = Number(e.target.dataset.index);
-          if (appState.photos[idx]) {
-            appState.photos[idx].caption = e.target.value;
-          }
-        }
+        const photo = appState.photos[idx];
+        if (!photo) return;
+        document.getElementById("lightbox-img").src = photo.url;
+        document.getElementById("lightbox-caption").textContent = photo.caption;
+        const modal = document.getElementById("lightbox-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
       });
 
       document.getElementById("close-lightbox-btn").addEventListener("click", () => {
         const modal = document.getElementById("lightbox-modal");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
-      });
-
-      // Modal Editor
-      const editorModal = document.getElementById("editor-modal");
-      document.getElementById("toggle-editor-btn").addEventListener("click", () => {
-        document.getElementById("input-couple").value = appState.couple;
-        document.getElementById("input-date").value = appState.date;
-        document.getElementById("input-headline").value = appState.headline;
-        document.getElementById("input-letter-title").value = appState.letterTitle;
-        document.getElementById("input-letter-body").value = appState.letterBody;
-        document.getElementById("input-verse-text").value = appState.verseText;
-        document.getElementById("input-verse-ref").value = appState.verseRef;
-
-        editorModal.classList.remove("hidden");
-        editorModal.classList.add("flex");
-      });
-
-      const closeEditor = () => {
-        editorModal.classList.add("hidden");
-        editorModal.classList.remove("flex");
-      };
-      document.getElementById("close-editor-btn").addEventListener("click", closeEditor);
-      document.getElementById("cancel-editor-btn").addEventListener("click", closeEditor);
-
-      document.getElementById("editor-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        appState.couple = document.getElementById("input-couple").value.trim() || "Suami & Istri";
-        appState.date = document.getElementById("input-date").value || "2016-12-09";
-        appState.headline = document.getElementById("input-headline").value.trim() || "Happy Anniversary";
-        appState.letterTitle = document.getElementById("input-letter-title").value.trim();
-        appState.letterBody = document.getElementById("input-letter-body").value;
-        appState.verseText = document.getElementById("input-verse-text").value;
-        appState.verseRef = document.getElementById("input-verse-ref").value;
-
-        renderApp();
-        closeEditor();
-        showToast("Perubahan kartu anniversary berhasil disimpan!");
       });
 
       // Form Doa & Harapan
@@ -1232,15 +609,33 @@ Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.
         if (!sender || !message) return;
 
         appState.wishes.unshift({ sender, message });
+        saveStateLocal();
         renderWishes();
         document.getElementById("wish-message").value = "";
         showToast("Doa & harapan ditambahkan!");
       });
 
       // Tombol Bagikan Online
-      document.getElementById("share-btn").addEventListener("click", () => {
+      document.getElementById("share-btn").addEventListener("click", async () => {
         const shareUrl = generateShareableUrl();
-        window.history.replaceState(null, "", shareUrl);
+        try {
+          window.history.replaceState(null, "", shareUrl);
+        } catch (err) {
+          console.warn("History replaceState dibatasi lingkungan preview:", err);
+        }
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: document.title,
+              text: `${appState.headline} — ${appState.couple}`,
+              url: shareUrl
+            });
+            return;
+          } catch (err) {
+            // Lanjutkan ke penyalinan tautan
+          }
+        }
         copyTextFallback(shareUrl);
       });
     });
