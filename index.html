@@ -271,7 +271,7 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
   </div>
 
   <script>
-    const STORAGE_KEY = "anniversary_story_state_v5";
+    const STORAGE_KEY = "anniversary_story_state_v6";
     const defaultState = {
       couple: "Mega Puji Indrawati",
       date: "2016-12-10",
@@ -285,29 +285,29 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
       photos: [
         {
           id: 1,
-          url: "./pict1.JPG",
-          fallbacks: ["./pict1.jpg", "./pict1.jpeg", "./pict1.JPEG", "./pict1.png"],
+          url: "./pic1.JPG",
+          fallbacks: ["./pic1.jpg", "./pict1.JPG", "./pict1.jpg", "./pic1.jpeg", "./pic1.JPEG", "./pic1.png"],
           caption: "Awal Langkah Bersama — Hari di mana janji suci diucapkan",
           year: "Bab 1"
         },
         {
           id: 2,
-          url: "./pict2.jpg",
-          fallbacks: ["./pict2.JPG", "./pict2.jpeg", "./pict2.JPEG", "./pict2.png"],
+          url: "./pic2.jpg",
+          fallbacks: ["./pic2.JPG", "./pict2.jpg", "./pict2.JPG", "./pic2.jpeg", "./pic2.JPEG", "./pic2.png"],
           caption: "Tumbuh dalam Kasih — Melewati suka dan duka berdua",
           year: "Bab 2"
         },
         {
           id: 3,
-          url: "./pict3.jpg",
-          fallbacks: ["./pict3.JPG", "./pict3.jpeg", "./pict3.JPEG", "./pict3.png"],
+          url: "./pic3.jpg",
+          fallbacks: ["./pic3.JPG", "./pict3.jpg", "./pict3.JPG", "./pict3.jpeg", "./pict3.JPEG", "./pic3.png"],
           caption: "Sepuluh Musim Bersama — Saling menguatkan dalam doa",
           year: "Bab 3"
         },
         {
           id: 4,
           url: "./pic4.jpg",
-          fallbacks: ["./pic4.JPG", "./pict4.jpeg", "./pic4.JPEG", "./pic4.png", "./pict4.jpg", "./pict4.JPG"],
+          fallbacks: ["./pic4.JPG", "./pict4.jpg", "./pict4.JPG", "./pic4.jpeg", "./pic4.JPEG", "./pic4.png"],
           caption: "10 Tahun Anugerah-Nya — Bersyukur untuk hari ini & selamanya",
           year: "Bab 4"
         }
@@ -542,22 +542,19 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
 
     function loadInitialState() {
       try {
+        // Bersihkan hash #card=... lama di bilah alamat agar memakai foto GitHub terbaru
         if (window.location.hash && window.location.hash.startsWith("#card=")) {
-          const encoded = window.location.hash.slice(6);
-          const jsonStr = decodeURIComponent(escape(atob(encoded)));
-          const parsed = JSON.parse(jsonStr);
-          appState = {
-            ...appState,
-            ...parsed
-          };
-          return;
+          try {
+            window.history.replaceState(null, "", window.location.href.split("#")[0]);
+          } catch (e) {}
         }
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          appState = {
-            ...appState,
-            ...JSON.parse(saved)
-          };
+          const parsed = JSON.parse(saved);
+          // Hanya muat daftar doa/harapan tambahan dari penyimpanan lokal; foto & teks tetap mengikuti versi terbaru GitHub
+          if (Array.isArray(parsed.wishes) && parsed.wishes.length > 0) {
+            appState.wishes = parsed.wishes;
+          }
         }
       } catch (e) {
         console.warn("Gagal membaca data tersimpan:", e);
@@ -565,25 +562,7 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
     }
 
     function generateShareableUrl() {
-      const webPhotos = appState.photos.filter(p => !p.url.startsWith("data:"));
-
-      const payload = {
-        couple: appState.couple,
-        date: appState.date,
-        headline: appState.headline,
-        letterTitle: appState.letterTitle,
-        letterBody: appState.letterBody,
-        verseText: appState.verseText,
-        verseRef: appState.verseRef,
-        youtubeUrl: appState.youtubeUrl || defaultState.youtubeUrl,
-        youtubeTitle: appState.youtubeTitle || defaultState.youtubeTitle,
-        photos: webPhotos.length ? webPhotos : defaultState.photos,
-        wishes: appState.wishes
-      };
-
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      const baseUrl = window.location.href.split("#")[0];
-      return `${baseUrl}#card=${encoded}`;
+      return window.location.href.split("#")[0];
     }
 
     function copyTextFallback(text) {
