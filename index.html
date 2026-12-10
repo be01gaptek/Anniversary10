@@ -271,8 +271,8 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
   </div>
 
   <script>
-    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzBFLLfhABhJ5A_X5-DpPHBhWxnxrtGJX4XXfH2782SaeHhgND22R0VrfVTnFOYVsugVQ/exec";
-    const STORAGE_KEY = "anniversary_story_state_v8";
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwcB_sJxdxw_Yxg3HF8RV2_kZlamV7lBlxsFAlP3eaAKB6A1nK7pXJGxsRfM0CUTzu-BQ/exec";
+    const STORAGE_KEY = "anniversary_story_state_v9";
     const defaultState = {
       couple: "Mega Puji Indrawati",
       date: "2016-12-10",
@@ -534,13 +534,16 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
     async function postCloudWish(sender, message) {
       if (!GOOGLE_SHEETS_WEBAPP_URL) return false;
       try {
-        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify({ sender, message })
+        const params = new URLSearchParams({
+          action: "add",
+          sender: sender,
+          message: message
+        });
+
+        // Kirim melalui GET query parameter (paling kompatibel di semua browser HP tanpa blokir CORS)
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL + "?" + params.toString(), {
+          method: "GET",
+          mode: "no-cors"
         });
         return true;
       } catch (err) {
