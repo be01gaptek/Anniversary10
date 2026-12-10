@@ -232,13 +232,13 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
       <div class="text-center max-w-lg mx-auto">
         <p class="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Catatan Bersama</p>
         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-deepWine mt-1">Doa &amp; Harapan Tahun Berikutnya</h3>
-        <p class="text-xs sm:text-sm text-deepWine/70 mt-1">Tulis harapan kecil atau balasan pesan untuk dikenang bersama.</p>
+        <p class="text-xs sm:text-sm text-deepWine/70 mt-1">Tulis doa, ucapan selamat, atau harapan yang akan tersimpan &amp; tampil bersama secara online.</p>
       </div>
 
       <form id="wish-form" class="max-w-xl mx-auto flex flex-col sm:flex-row gap-3">
-        <input id="wish-sender" type="text" placeholder="Nama (mis. Istri / Suami)" required class="sm:w-1/3 rounded-2xl border border-roseGold/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold/40" />
+        <input id="wish-sender" type="text" placeholder="Nama Anda (mis. Istri / Keluarga)" required class="sm:w-1/3 rounded-2xl border border-roseGold/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold/40" />
         <input id="wish-message" type="text" placeholder="Tulis doa atau harapan..." required class="flex-1 rounded-2xl border border-roseGold/25 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-roseGold/40" />
-        <button type="submit" class="px-6 py-3 rounded-2xl bg-roseGold hover:bg-roseGold/90 text-white text-sm font-medium transition cursor-pointer shrink-0">
+        <button id="wish-submit-btn" type="submit" class="px-6 py-3 rounded-2xl bg-roseGold hover:bg-roseGold/90 text-white text-sm font-medium transition cursor-pointer shrink-0">
           Kirim
         </button>
       </form>
@@ -271,13 +271,14 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
   </div>
 
   <script>
-    const STORAGE_KEY = "anniversary_story_state_v6";
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzBFLLfhABhJ5A_X5-DpPHBhWxnxrtGJX4XXfH2782SaeHhgND22R0VrfVTnFOYVsugVQ/exec";
+    const STORAGE_KEY = "anniversary_story_state_v8";
     const defaultState = {
       couple: "Mega Puji Indrawati",
       date: "2016-12-10",
       headline: "Sepuluh Tahun di Bawah Kasih-Nya",
       letterTitle: "Terima Kasih Telah Menjadi Rumah",
-      letterBody: `Sepuluh Musim sudah kita melangkah, menyusuri hari yang tak selalu rata. Ada tawa yang menghangatkan rumah, ada juga lelah yang membasahi mata.\n\nDi setiap musim yang berganti rupa, kita belajar berpegang erat. Bukan karena langkah kita selalu sempurna, tapi karena Pertolongan Tuhan tak pernah surut menopang langkah yang berat.\n\nTerima kasih telah menjadi Teman Hidup-ku, tempat hati ini pulang dengan tenang. Dalam doa dan sabar yang kau tanamkan, aku melihat ke-indahan kasih Tuhan yang benderang.\n\nSelamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.`,
+      letterBody: "Sepuluh Musim sudah kita melangkah, menyusuri hari yang tak selalu rata. Ada tawa yang menghangatkan rumah, ada juga lelah yang membasahi mata.\n\nDi setiap musim yang berganti rupa, kita belajar berpegang erat. Bukan karena langkah kita selalu sempurna, tapi karena Pertolongan Tuhan tak pernah surut menopang langkah yang berat.\n\nTerima kasih telah menjadi Teman Hidup-ku, tempat hati ini pulang dengan tenang. Dalam doa dan sabar yang kau tanamkan, aku melihat ke-indahan kasih Tuhan yang benderang.\n\nSelamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati setiap langkah kita hingga ke akhir nanti.",
       verseText: "“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”",
       verseRef: "— Matius 19:6",
       youtubeUrl: "https://youtu.be/FdxlfNp5hCk?si=4BmmYLqFih-mx0W8",
@@ -286,28 +287,28 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
         {
           id: 1,
           url: "./pic1.JPG",
-          fallbacks: ["./pic1.jpg", "./pict1.JPG", "./pict1.jpg", "./pic1.jpeg", "./pic1.JPEG", "./pic1.png"],
+          fallbacks: ["./pic1.jpg", "./pict1.JPG", "./pict1.jpg", "./pic1.jpeg", "./pic1.PNG", "./pic1.png"],
           caption: "Awal Langkah Bersama — Hari di mana janji suci diucapkan",
           year: "Bab 1"
         },
         {
           id: 2,
           url: "./pic2.jpg",
-          fallbacks: ["./pic2.JPG", "./pict2.jpg", "./pict2.JPG", "./pic2.jpeg", "./pic2.JPEG", "./pic2.png"],
+          fallbacks: ["./pic2.JPG", "./pict2.jpg", "./pict2.JPG", "./pic2.jpeg", "./pic2.png"],
           caption: "Tumbuh dalam Kasih — Melewati suka dan duka berdua",
           year: "Bab 2"
         },
         {
           id: 3,
           url: "./pic3.jpg",
-          fallbacks: ["./pic3.JPG", "./pict3.jpg", "./pict3.JPG", "./pict3.jpeg", "./pict3.JPEG", "./pic3.png"],
+          fallbacks: ["./pic3.JPG", "./pict3.jpg", "./pict3.JPG", "./pic3.jpeg", "./pic3.png"],
           caption: "Sepuluh Musim Bersama — Saling menguatkan dalam doa",
           year: "Bab 3"
         },
         {
           id: 4,
           url: "./pic4.jpg",
-          fallbacks: ["./pic4.JPG", "./pict4.jpg", "./pict4.JPG", "./pic4.jpeg", "./pic4.JPEG", "./pic4.png"],
+          fallbacks: ["./pic4.JPG", "./pict4.jpg", "./pict4.JPG", "./pic4.jpeg", "./pic4.png"],
           caption: "10 Tahun Anugerah-Nya — Bersyukur untuk hari ini & selamanya",
           year: "Bab 4"
         }
@@ -321,120 +322,91 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
     };
 
     let appState = JSON.parse(JSON.stringify(defaultState));
+    let isPlaying = false;
+    let ytPlayer = null;
+    let ytReady = false;
+    let useLocalAudio = true;
 
-    function showToast(message) {
+    function showToast(msg) {
       const container = document.getElementById("toast-container");
       if (!container) return;
-      const toast = document.createElement("div");
-      toast.className = "rounded-full bg-deepWine text-cream px-4 py-2.5 text-xs sm:text-sm font-medium shadow-lg border border-goldAccent/30 text-center transition-all duration-300";
-      toast.textContent = message;
-      container.appendChild(toast);
+      const el = document.createElement("div");
+      el.className = "px-4 py-2.5 rounded-full bg-deepWine text-cream text-xs font-medium shadow-lg border border-goldAccent/30 transition-all duration-300";
+      el.textContent = msg;
+      container.appendChild(el);
       setTimeout(() => {
-        toast.classList.add("opacity-0", "-translate-y-2");
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
     }
 
     function saveStateLocal() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        console.warn("Penyimpanan lokal tidak tersedia:", e);
+        console.warn("Penyimpanan lokal penuh atau dibatasi:", e);
       }
     }
 
-    /**
-     * Pemutar Lagu: Utamakan file MP3 GitHub (./lagu.mp3), lalu fallback ke YouTube Embed
-     */
-    let isPlaying = false;
-
-    function extractYoutubeId(url) {
-      if (!url) return null;
-      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-      const match = url.match(regExp);
-      return match ? match[1] : null;
+    function loadInitialState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.wishes) && parsed.wishes.length > 0) {
+            appState.wishes = parsed.wishes;
+          }
+        }
+      } catch (e) {
+        console.warn("Gagal membaca penyimpanan lokal:", e);
+      }
+      saveStateLocal();
     }
 
-    function updateMusicUI(playing) {
-      isPlaying = playing;
-      const playIcon = document.getElementById("icon-play");
-      const pauseIcon = document.getElementById("icon-pause");
-      const statusBadge = document.getElementById("music-status-badge");
-      const toggleBtn = document.getElementById("music-toggle-btn");
-
-      if (playing) {
-        playIcon.classList.add("hidden");
-        pauseIcon.classList.remove("hidden");
-        statusBadge.textContent = "Sedang Diputar";
-        toggleBtn.classList.add("music-pulse");
-      } else {
-        playIcon.classList.remove("hidden");
-        pauseIcon.classList.add("hidden");
-        statusBadge.textContent = "Dijeda";
-        toggleBtn.classList.remove("music-pulse");
-      }
+    function generateShareableUrl() {
+      return window.location.origin + window.location.pathname;
     }
 
-    function playYoutubeFallback() {
-      const videoId = extractYoutubeId(appState.youtubeUrl || defaultState.youtubeUrl);
-      const container = document.getElementById("yt-hidden-player");
-      if (videoId && container) {
-        container.innerHTML = `<iframe id="yt-iframe" class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&enablejsapi=1&playsinline=1" title="Lagu Anniversary" frameborder="0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-        updateMusicUI(true);
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Tautan kartu berhasil disalin! Siap dikirim ke WhatsApp.");
+      } catch (e) {
+        showToast("Salin tautan dari bilah alamat browser Anda.");
       }
+      document.body.removeChild(textarea);
     }
 
-    function startMusic() {
-      const audio = document.getElementById("bg-audio");
-      if (audio) {
-        const audioCandidates = ["./musik.mp3", "./musik.MP3", "./Musik.mp3"];
-        let idx = 0;
-
-        const tryPlayAudio = () => {
-          audio.src = audioCandidates[idx];
-          audio.play().then(() => {
-            updateMusicUI(true);
-          }).catch(() => {
-            idx++;
-            if (idx < audioCandidates.length) {
-              tryPlayAudio();
-            } else {
-              // Jika file ./musik.mp3 belum terbaca, otomatis gunakan YouTube fallback
-              playYoutubeFallback();
-            }
-          });
-        };
-
-        tryPlayAudio();
-      } else {
-        playYoutubeFallback();
-      }
-    }
-
-    function stopMusic() {
-      const audio = document.getElementById("bg-audio");
-      if (audio) {
-        audio.pause();
-      }
-      const container = document.getElementById("yt-hidden-player");
-      if (container) {
-        container.innerHTML = "";
-      }
-      updateMusicUI(false);
-    }
-
-    /**
-     * Hitung Durasi Kebersamaan dari Tanggal Pernikahan
-     */
-    function updateDurationCounter() {
+    function updateAnniversaryCounter() {
       const start = new Date(appState.date + "T00:00:00");
       const now = new Date();
       if (isNaN(start.getTime())) return;
 
-      const diffMs = Math.max(0, now - start);
-      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const years = Math.floor(totalDays / 365.25);
-      const totalMonths = Math.floor(totalDays / 30.4375);
+      // Hitung selisih kalender secara presisi (tahun, bulan, dan total hari)
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let daysDiff = now.getDate() - start.getDate();
+
+      if (daysDiff < 0) {
+        months -= 1;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      years = Math.max(0, years);
+      const totalMonths = Math.max(0, years * 12 + months);
+
+      const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const totalDays = Math.max(0, Math.round((nowMidnight - startMidnight) / (1000 * 60 * 60 * 24)));
 
       document.getElementById("count-years").textContent = years.toLocaleString("id-ID");
       document.getElementById("count-months").textContent = totalMonths.toLocaleString("id-ID");
@@ -445,72 +417,74 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
         month: "long",
         year: "numeric"
       });
-      document.getElementById("display-date-badge").textContent = `Menikah Sejak ${formattedDate}`;
-      document.getElementById("cover-years").textContent = `${years} Tahun dalam Kasih & Anugerah-Nya`;
-      document.getElementById("nav-title").textContent = `${years}th Anniversary`;
+      document.getElementById("display-date-badge").textContent = "Sejak " + formattedDate;
+      document.getElementById("cover-years").textContent = years + " Tahun dalam Kasih & Anugerah-Nya";
+      document.getElementById("nav-title").textContent = years + "th Anniversary";
+
+      // Perbarui judul utama secara otomatis sesuai usia tahun pernikahan
+      const terbilangMap = {
+        9: "Sembilan",
+        10: "Sepuluh",
+        11: "Sebelas",
+        12: "Dua Belas",
+        13: "Tiga Belas",
+        14: "Empat Belas",
+        15: "Lima Belas",
+        20: "Dua Puluh",
+        25: "Dua Puluh Lima"
+      };
+      const tahunLabel = terbilangMap[years] || years;
+      document.getElementById("display-headline").textContent = tahunLabel + " Tahun di Bawah Kasih-Nya";
     }
 
-    function renderApp() {
-      document.getElementById("cover-couple").textContent = appState.couple;
-      document.getElementById("display-headline").textContent = appState.headline;
-      document.getElementById("display-couple-names").textContent = `Untuk Istriku Tercinta, ${appState.couple}`;
-      document.getElementById("display-letter-title").textContent = appState.letterTitle;
-      document.getElementById("display-letter-body").textContent = appState.letterBody;
-      document.getElementById("display-verse-text").textContent = appState.verseText;
-      document.getElementById("display-verse-ref").textContent = appState.verseRef;
-      document.getElementById("display-song-title").textContent = appState.youtubeTitle || defaultState.youtubeTitle;
-
-      updateDurationCounter();
-      renderGallery();
-      renderWishes();
-    }
-
-    function renderGallery() {
+    function renderPhotos() {
       const gallery = document.getElementById("photo-gallery");
       gallery.innerHTML = "";
 
-      appState.photos.forEach((photo, idx) => {
+      appState.photos.forEach((photo) => {
         const card = document.createElement("div");
         card.className = "group rounded-3xl bg-white border border-roseGold/20 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col";
 
-        const wrapper = document.createElement("div");
-        wrapper.className = "relative aspect-[4/3] bg-blush overflow-hidden cursor-pointer";
-        wrapper.dataset.action = "view";
-        wrapper.dataset.index = idx;
+        const candidates = [photo.url, ...(photo.fallbacks || [])];
+        let attemptIndex = 0;
+        const placeholderUrl = "https://placehold.co/800x600/F7ECE6/3B2322?text=Kenangan+" + photo.id;
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "relative aspect-[4/3] bg-blush overflow-hidden cursor-pointer";
 
         const img = document.createElement("img");
+        img.src = candidates[0];
         img.alt = photo.caption;
         img.className = "w-full h-full object-cover group-hover:scale-105 transition duration-500";
-
-        const candidates = [photo.url, ...(photo.fallbacks || [])];
-        let attempt = 0;
         img.onerror = function () {
-          attempt++;
-          if (attempt < candidates.length) {
-            this.src = candidates[attempt];
+          attemptIndex++;
+          if (attemptIndex < candidates.length) {
+            img.src = candidates[attemptIndex];
           } else {
-            this.onerror = null;
-            this.src = "https://placehold.co/800x600/F7ECE6/3B2322?text=Cek+Nama+File+Foto";
+            img.onerror = null;
+            img.src = placeholderUrl;
           }
-        };
-        img.src = candidates[0];
-        photo._resolvedUrl = candidates[0];
-        img.onload = function () {
-          photo._resolvedUrl = this.src;
         };
 
         const badge = document.createElement("span");
-        badge.className = "absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-deepWine shadow-xs";
-        badge.textContent = photo.year || `Momen #${idx + 1}`;
+        badge.className = "absolute top-3 left-3 px-3 py-1 rounded-full bg-deepWine/75 backdrop-blur-xs text-cream text-[11px] font-medium";
+        badge.textContent = photo.year;
 
-        wrapper.appendChild(img);
-        wrapper.appendChild(badge);
+        imgWrap.appendChild(img);
+        imgWrap.appendChild(badge);
+        imgWrap.addEventListener("click", () => {
+          document.getElementById("lightbox-img").src = img.src;
+          document.getElementById("lightbox-caption").textContent = photo.caption;
+          const modal = document.getElementById("lightbox-modal");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
 
         const captionBox = document.createElement("div");
-        captionBox.className = "p-4 flex-1 flex flex-col justify-center";
-        captionBox.innerHTML = `<p class="font-serif text-base text-deepWine leading-snug">${escapeHtml(photo.caption)}</p>`;
+        captionBox.className = "p-4 flex-1 flex items-center";
+        captionBox.innerHTML = `<p class="font-serif text-base sm:text-lg text-deepWine leading-snug">${escapeHtml(photo.caption)}</p>`;
 
-        card.appendChild(wrapper);
+        card.appendChild(imgWrap);
         card.appendChild(captionBox);
         gallery.appendChild(card);
       });
@@ -523,10 +497,11 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
       appState.wishes.forEach((item) => {
         const box = document.createElement("div");
         box.className = "rounded-2xl bg-white border border-roseGold/15 p-4 shadow-2xs";
+        const timeLabel = item.date ? escapeHtml(item.date) : "♥ Tersimpan";
         box.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center justify-between mb-1 gap-2">
             <span class="text-xs font-bold text-roseGold">${escapeHtml(item.sender)}</span>
-            <span class="text-[10px] text-deepWine/40">♥ Tersimpan</span>
+            <span class="text-[10px] text-deepWine/45 shrink-0">${timeLabel}</span>
           </div>
           <p class="text-sm text-deepWine/90 leading-relaxed">${escapeHtml(item.message)}</p>
         `;
@@ -534,66 +509,205 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
       });
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
+    async function fetchCloudWishes(silent = false) {
+      if (!GOOGLE_SHEETS_WEBAPP_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL + "?t=" + Date.now(), {
+          method: "GET",
+          redirect: "follow"
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          const combined = [...rows, ...defaultState.wishes];
+          appState.wishes = combined;
+          saveStateLocal();
+          renderWishes();
+        }
+      } catch (err) {
+        if (!silent) {
+          console.warn("Gagal memuat doa dari Google Sheets:", err);
+        }
+      }
     }
 
-    function loadInitialState() {
+    async function postCloudWish(sender, message) {
+      if (!GOOGLE_SHEETS_WEBAPP_URL) return false;
       try {
-        // Bersihkan hash #card=... lama di bilah alamat agar memakai foto GitHub terbaru
-        if (window.location.hash && window.location.hash.startsWith("#card=")) {
-          try {
-            window.history.replaceState(null, "", window.location.href.split("#")[0]);
-          } catch (e) {}
-        }
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          // Hanya muat daftar doa/harapan tambahan dari penyimpanan lokal; foto & teks tetap mengikuti versi terbaru GitHub
-          if (Array.isArray(parsed.wishes) && parsed.wishes.length > 0) {
-            appState.wishes = parsed.wishes;
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({ sender, message })
+        });
+        return true;
+      } catch (err) {
+        console.warn("Gagal mengirim doa ke Google Sheets:", err);
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      const btn = document.getElementById("music-toggle-btn");
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+      const statusBadge = document.getElementById("music-status-badge");
+
+      if (playing) {
+        btn.classList.add("music-pulse");
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+        statusBadge.textContent = "Sedang Diputar";
+      } else {
+        btn.classList.remove("music-pulse");
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+        statusBadge.textContent = "Dijeda";
+      }
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return "FdxlfNp5hCk";
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([^&?\s]+)/);
+      return match ? match[1] : "FdxlfNp5hCk";
+    }
+
+    function loadYouTubeFallback() {
+      if (window.YT && window.YT.Player) {
+        initYtPlayer();
+        return;
+      }
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      initYtPlayer();
+    };
+
+    function initYtPlayer() {
+      const videoId = extractYouTubeId(appState.youtubeUrl);
+      ytPlayer = new YT.Player("yt-hidden-player", {
+        height: "200",
+        width: "200",
+        videoId: videoId,
+        playerVars: {
+          autoplay: 0,
+          loop: 1,
+          playlist: videoId,
+          controls: 0
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (!useLocalAudio && isPlaying) {
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: (e) => {
+            if (!useLocalAudio) {
+              if (e.data === YT.PlayerState.PLAYING) updateMusicUI(true);
+              if (e.data === YT.PlayerState.PAUSED) updateMusicUI(false);
+            }
           }
         }
-      } catch (e) {
-        console.warn("Gagal membaca data tersimpan:", e);
+      });
+    }
+
+    function startMusic() {
+      const audio = document.getElementById("bg-audio");
+      if (useLocalAudio && audio) {
+        audio.play().then(() => {
+          updateMusicUI(true);
+        }).catch(() => {
+          useLocalAudio = false;
+          loadYouTubeFallback();
+          if (ytReady && ytPlayer) {
+            ytPlayer.playVideo();
+            updateMusicUI(true);
+          }
+        });
+      } else if (ytReady && ytPlayer) {
+        ytPlayer.playVideo();
+        updateMusicUI(true);
       }
     }
 
-    function generateShareableUrl() {
-      return window.location.href.split("#")[0];
+    function stopMusic() {
+      const audio = document.getElementById("bg-audio");
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+        ytPlayer.pauseVideo();
+      }
+      updateMusicUI(false);
     }
 
-    function copyTextFallback(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast("Tautan online berhasil disalin! Siap dikirim lewat WhatsApp.");
-      } catch (err) {
-        showToast("Gagal menyalin otomatis. Salin URL dari bilah alamat browser.");
-      }
-      document.body.removeChild(textarea);
+    function renderApp() {
+      document.getElementById("cover-couple").textContent = appState.couple;
+      document.getElementById("display-headline").textContent = appState.headline;
+      document.getElementById("display-couple-names").textContent = "Untuk Istriku Tercinta, " + appState.couple;
+      document.getElementById("display-song-title").textContent = appState.youtubeTitle;
+      document.getElementById("display-letter-title").textContent = appState.letterTitle;
+      document.getElementById("display-letter-body").textContent = appState.letterBody;
+      document.getElementById("display-verse-text").textContent = appState.verseText;
+      document.getElementById("display-verse-ref").textContent = appState.verseRef;
+
+      updateAnniversaryCounter();
+      renderPhotos();
+      renderWishes();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       loadInitialState();
       renderApp();
+      fetchCloudWishes(true);
+
+      // Siapkan audio lokal (musik.mp3) dan fallback jika file belum tersedia
+      const audio = document.getElementById("bg-audio");
+      const audioCandidates = ["./musik.mp3", "./musik.MP3", "./Musik.mp3"];
+      let audioIdx = 0;
+      audio.addEventListener("error", () => {
+        audioIdx++;
+        if (audioIdx < audioCandidates.length) {
+          audio.src = audioCandidates[audioIdx];
+        } else {
+          useLocalAudio = false;
+          loadYouTubeFallback();
+        }
+      });
+
+      // Perbarui daftar doa dari Google Sheets setiap 8 detik agar mendekati real-time
+      setInterval(() => {
+        fetchCloudWishes(true);
+      }, 8000);
 
       // Buka Sampul & Mulai Lagu
       document.getElementById("open-invitation-btn").addEventListener("click", () => {
         const cover = document.getElementById("cover-screen");
-        cover.classList.add("opacity-0", "pointer-events-none");
-        setTimeout(() => cover.classList.add("hidden"), 700);
+        cover.style.opacity = "0";
+        cover.style.transform = "scale(1.03)";
+        setTimeout(() => {
+          cover.classList.add("hidden");
+        }, 700);
         startMusic();
       });
 
-      // Play / Pause Lagu
+      // Tombol Play / Pause Musik
       document.getElementById("music-toggle-btn").addEventListener("click", () => {
         if (isPlaying) {
           stopMusic();
@@ -602,40 +716,53 @@ Selamat sepuluh tahun pernikahan, istriku terkasih. Semoga Tuhan memberkati seti
         }
       });
 
-      // Interaksi Galeri (Perbesar Foto ke Lightbox)
-      const gallery = document.getElementById("photo-gallery");
-      gallery.addEventListener("click", (e) => {
-        const target = e.target.closest("[data-action='view']");
-        if (!target) return;
-
-        const idx = Number(target.dataset.index);
-        const photo = appState.photos[idx];
-        if (!photo) return;
-        document.getElementById("lightbox-img").src = photo._resolvedUrl || photo.url;
-        document.getElementById("lightbox-caption").textContent = photo.caption;
-        const modal = document.getElementById("lightbox-modal");
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      });
-
-      document.getElementById("close-lightbox-btn").addEventListener("click", () => {
+      // Tutup Lightbox Foto
+      const closeLightbox = () => {
         const modal = document.getElementById("lightbox-modal");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
+      };
+      document.getElementById("close-lightbox-btn").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-modal").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-modal") closeLightbox();
       });
 
-      // Form Doa & Harapan
-      document.getElementById("wish-form").addEventListener("submit", (e) => {
+      // Form Doa & Harapan (Terhubung ke Google Sheets Online)
+      document.getElementById("wish-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const sender = document.getElementById("wish-sender").value.trim();
-        const message = document.getElementById("wish-message").value.trim();
+        const senderInput = document.getElementById("wish-sender");
+        const messageInput = document.getElementById("wish-message");
+        const submitBtn = document.getElementById("wish-submit-btn");
+
+        const sender = senderInput.value.trim();
+        const message = messageInput.value.trim();
         if (!sender || !message) return;
 
-        appState.wishes.unshift({ sender, message });
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim...";
+
+        const nowLabel = new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        appState.wishes.unshift({ sender, message, date: nowLabel });
         saveStateLocal();
         renderWishes();
-        document.getElementById("wish-message").value = "";
-        showToast("Doa & harapan ditambahkan!");
+        messageInput.value = "";
+
+        await postCloudWish(sender, message);
+        showToast("Doa & harapan berhasil terkirim secara online!");
+
+        setTimeout(() => {
+          fetchCloudWishes(true);
+        }, 2000);
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim";
       });
 
       // Tombol Bagikan Online
